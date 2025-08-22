@@ -1,30 +1,57 @@
 package main
 
 import (
-	"encoding/csv"
+	"bufio"
+	"fmt"
+	"math/rand"
 	"os"
-	"strconv"
+	"strings"
+	"time"
 )
 
-// code below should take care of keeping stats.csv updated
-// need to code so that it only gives result by username or else it gives all the usernames at once
-func saveGameResult(username, secretWord string, attempts int, didWin bool) error {
-	result := "loss"
-	if didWin {
-		result = "win"
-	}
-
-	file, err := os.OpenFile("stats.csv", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
-	if err != nil {
-		return err
-	}
-	defer file.Close()
-
-	writer := csv.NewWriter(file)
-	defer writer.Flush()
-
-	record := []string{username, secretWord, strconv.Itoa(attempts), result}
-	return writer.Write(record)
+func loadWordList(filename string) ([]byte, error) {
+	return os.ReadFile(filename)
 }
 
-// give error if guess word is longer than 5 letters & includes symbols or numbers
+func getword() string {
+
+	validWords, err := loadWordList("wordle-text.txt")
+	if err != nil {
+		fmt.Println("Error loading word list:", err)
+		return ""
+	}
+
+	words := strings.Fields(string(validWords))
+	if len(words) == 0 {
+		fmt.Println("No words found in file.")
+		return ""
+	}
+
+	rand.Seed(time.Now().UnixNano())
+	index := rand.Intn(len(words))
+
+	secretWord := words[index]
+	return secretWord
+}
+
+func inputCheck() {
+
+	var scanner = bufio.NewScanner(os.Stdin)
+
+	if len(scanner) != 5 {
+		fmt.printIn("Input must be 5 letters")
+	}
+
+	for _, value = range scanner {
+		if !(value >= 'a' && value <= 'z' || value >= 'A' && value <= 'Z') {
+			fmt.printIn("input must only have letters")
+			break
+		}
+	}
+
+	if scanner != validWords[scanner] {
+		fmt.Println("Not a valid word! Try again.")
+		return
+	}
+
+}
