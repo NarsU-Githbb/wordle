@@ -12,7 +12,7 @@ import (
 
 func main() {
 	var validWords []string = ValidWords
-	fmt.Println("Enter your username:")
+	fmt.Println("Enter your username:\n")
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
 
