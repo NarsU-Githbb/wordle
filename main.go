@@ -8,12 +8,10 @@ import (
 	"os"
 	"strconv"
 	"strings"
-	"wordle/word_import"
 )
 
-var validWords []string = word_import.ValidWords
-
 func main() {
+	var validWords []string = ValidWords
 	fmt.Println("Enter username:")
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
