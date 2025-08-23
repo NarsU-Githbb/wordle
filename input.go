@@ -16,6 +16,7 @@ func getword(validWords []string) string {
 	}
 
 	rand.Seed(time.Now().UnixNano())
+
 	index := rand.Intn(len(validWords))
 
 	return validWords[index]
@@ -24,29 +25,34 @@ func getword(validWords []string) string {
 func inputCheck(validWords []string) string {
 
 	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Print("Enter your guess: ")
-	scanner.Scan()
-	userInput := scanner.Text()
 
-	if len(userInput) != 5 {
-		fmt.Println("Input must be 5 letters")
-		return ""
-	}
+	for {
+		fmt.Print("Enter your guess: ")
+		scanner.Scan()
+		userInput := scanner.Text()
 
-	for _, value := range userInput {
-		if !(value >= 'a' && value <= 'z' || value >= 'A' && value <= 'Z') {
-			fmt.Println("input must only have letters")
-			return ""
+		if len(userInput) != 5 {
+			fmt.Println("Input must contain 5 letters!")
+			continue
 		}
-	}
-
-	for _, word := range validWords {
-		if userInput == word {
-			return userInput
+		var Validinput bool = true
+		for _, value := range userInput {
+			if !(value >= 'a' && value <= 'z' || value >= 'A' && value <= 'Z') {
+				fmt.Println("Input must contain letters only!")
+				Validinput = false
+				break
+			}
 		}
+		if !Validinput {
+			continue
+		}
+		for _, word := range validWords {
+			if userInput == word {
+				return userInput
+			}
+
+		}
+		fmt.Println("Not a valid word! Try again.")
 
 	}
-	fmt.Println("Not a valid word! Try again.")
-	return ""
-
 }
