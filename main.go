@@ -12,7 +12,7 @@ import (
 
 func main() {
 	var validWords []string = ValidWords
-	fmt.Println("Enter your username:\n")
+	fmt.Println("Enter your username: ")
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
 
@@ -36,7 +36,7 @@ func main() {
 		if action == secret {
 			didWin = true
 			fmt.Println("Feedback:", feedback)
-			fmt.Println("Congratulations! You guessed the word correctly!")
+			fmt.Println("Congratulations! You've guessed the word correctly!")
 			attemptsUsed := 6 - attempt
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return

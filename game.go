@@ -5,6 +5,7 @@ import "strings"
 const (
 	ColorReset  = "\033[0m"
 	ColorRed    = "\033[31m"
+	gray        = "\033[37m"
 	ColorGreen  = "\033[32m"
 	ColorYellow = "\033[33m"
 	Bold        = "\033[1m"
@@ -44,7 +45,7 @@ func guessValidation(action string, secret string, alphabet map[rune]bool) (stri
 			}
 		}
 		if !found {
-			feedback[i] = strings.ToUpper(string(try[i]))
+			feedback[i] = gray + strings.ToUpper(string(try[i])) + ColorReset
 		}
 
 	}
