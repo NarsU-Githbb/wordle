@@ -9,7 +9,13 @@ import (
 var ValidWords []string
 
 func init() {
-	data, err := os.ReadFile("word_import/wordle-text.txt")
+
+	path := os.Getenv("WORDLE_WORDLIST")
+	if path == "" {
+		path = "word_import/wordle-text.txt"
+	}
+
+	data, err := os.ReadFile(path)
 	if err != nil {
 		fmt.Println("Error loading word list:", err)
 		os.Exit(1)
