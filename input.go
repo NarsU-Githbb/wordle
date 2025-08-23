@@ -24,11 +24,8 @@ func getword(validWords []string) string {
 
 func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 
-	scanner := bufio.NewScanner(os.Stdin)
-
 	for {
 		fmt.Print("Enter your guess: ")
-		scanner.Scan()
 		if !scanner.Scan() {
 			fmt.Println("no input detected. Exiting.")
 			os.Exit(0)
