@@ -25,15 +25,14 @@ func getword(validWords []string) string {
 func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 
 	for {
-		fmt.Print("Enter your guess: ")
+		fmt.Print("Enter your guess:")
 		if !scanner.Scan() {
-			fmt.Println("no input detected. Exiting.")
 			os.Exit(0)
 		}
 		userInput := scanner.Text()
 
 		if len(userInput) != 5 {
-			fmt.Println("Input must contain 5 letters!")
+			fmt.Println("Your guess must be exactly 5 letters long.")
 			continue
 		}
 
@@ -49,7 +48,7 @@ func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 			}
 
 		}
-		fmt.Println("Not a valid word! Try again.")
+		fmt.Println("Word not in list. Please enter a valid word.")
 
 	}
 }

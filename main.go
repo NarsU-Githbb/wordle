@@ -12,10 +12,10 @@ import (
 
 func main() {
 	var validWords []string = ValidWords
-	fmt.Println("Enter username:")
+	fmt.Println("Enter your username:")
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
-		fmt.Println("No input provided. Exiting.")
+
 		return
 	}
 	username := scanner.Text()
@@ -55,10 +55,9 @@ func main() {
 }
 
 func saveGameResult(scanner *bufio.Scanner, username string, secret string, attemptsUsed int, didWin bool) error {
-	fmt.Println("Would you like to see your stats? yes or no")
+	fmt.Println("Do you want to see your stats? (yes/no)")
 	scanner.Scan()
 	if !scanner.Scan() {
-		fmt.Println("No input provided. Exiting.")
 		return nil
 	}
 	answer := strings.ToLower(scanner.Text())
@@ -137,7 +136,7 @@ func printStats(username string) error {
 		return nil
 	}
 
-	fmt.Printf("\nStats for user '%s':\n", username)
+	fmt.Printf("\nStats for '%s':\n", username)
 	fmt.Println("Attempts | Result")
 	for _, row := range rows {
 		fmt.Println(row)
@@ -148,7 +147,7 @@ func printStats(username string) error {
 	fmt.Println("\nSummary:")
 	fmt.Printf("Games played: %d\n", gamesPlayed)
 	fmt.Printf("Games won: %d\n", winCount)
-	fmt.Printf("Average amount of attempts: %.2f\n", averageAttempts)
+	fmt.Printf("Average attempts per game: %.2f\n", averageAttempts)
 
 	return nil
 }
