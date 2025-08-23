@@ -15,6 +15,10 @@ func main() {
 	fmt.Println("Enter username:")
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Scan()
+	if !scanner.Scan() {
+		fmt.Println("No input provided. Exiting.")
+		return
+	}
 	username := scanner.Text()
 
 	fmt.Println("Welcome to Wordle! Guess the 5-letter word.")
@@ -54,6 +58,10 @@ func main() {
 func saveGameResult(scanner *bufio.Scanner, username string, secret string, attemptsUsed int, didWin bool) error {
 	fmt.Println("Would you like to see your stats? yes or no")
 	scanner.Scan()
+	if !scanner.Scan() {
+		fmt.Println("No input provided. Exiting.")
+		return nil
+	}
 	answer := strings.ToLower(scanner.Text())
 
 	if answer == "yes" {
