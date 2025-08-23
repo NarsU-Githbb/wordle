@@ -14,7 +14,6 @@ func main() {
 	var validWords []string = ValidWords
 	fmt.Println("Enter username:")
 	scanner := bufio.NewScanner(os.Stdin)
-	scanner.Scan()
 	if !scanner.Scan() {
 		fmt.Println("No input provided. Exiting.")
 		return
@@ -27,7 +26,7 @@ func main() {
 	didWin := false
 	alphabet := make(map[rune]bool)
 	for {
-		action := inputCheck(validWords)
+		action := inputCheck(validWords, scanner)
 		feedback, remaining := guessValidation(action, secret, alphabet)
 		fmt.Println("Feedback:", feedback)
 		fmt.Println("Remaining letters:", remaining)

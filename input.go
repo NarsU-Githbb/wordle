@@ -22,7 +22,7 @@ func getword(validWords []string) string {
 	return validWords[index]
 }
 
-func inputCheck(validWords []string) string {
+func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -39,16 +39,12 @@ func inputCheck(validWords []string) string {
 			fmt.Println("Input must contain 5 letters!")
 			continue
 		}
-		var Validinput bool = true
+
 		for _, value := range userInput {
-			if !(value >= 'a' && value <= 'z' || value >= 'A' && value <= 'Z') {
-				fmt.Println("Input must contain letters only!")
-				Validinput = false
-				break
+			if value < 'a' && value > 'z' {
+				fmt.Println("Your guess must only contain lowercase letters.")
+				continue
 			}
-		}
-		if !Validinput {
-			continue
 		}
 		for _, word := range validWords {
 			if userInput == word {
