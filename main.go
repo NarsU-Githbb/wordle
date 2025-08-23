@@ -12,7 +12,7 @@ import (
 
 func main() {
 	var validWords []string = ValidWords
-	fmt.Println("Enter your username: ")
+	fmt.Print("Enter your username: ")
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
 
@@ -20,7 +20,7 @@ func main() {
 	}
 	username := scanner.Text()
 
-	fmt.Println("Welcome to Wordle! Guess the 5-letter word.")
+	fmt.Print("Welcome to Wordle! Guess the 5-letter word.")
 	secret := getword(validWords)
 	attempt := 6
 	didWin := false
@@ -55,7 +55,7 @@ func main() {
 }
 
 func saveGameResult(scanner *bufio.Scanner, username string, secret string, attemptsUsed int, didWin bool) error {
-	fmt.Println("Do you want to see your stats? (yes/no)")
+	fmt.Print("Do you want to see your stats? (yes/no)")
 	scanner.Scan()
 	if !scanner.Scan() {
 		return nil
