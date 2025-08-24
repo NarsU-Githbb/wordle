@@ -11,6 +11,18 @@ import (
 )
 
 func main() {
+
+	if len(os.Args) < 2 {
+		fmt.Println("Please provide a number as command line argument.")
+		os.Exit(1)
+	}
+
+	index, err := strconv.Atoi(os.Args[1])
+	if err != nil {
+		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
+		os.Exit(1)
+	}
+
 	var validWords []string = ValidWords
 	fmt.Print("Enter your username: ")
 	scanner := bufio.NewScanner(os.Stdin)
@@ -21,7 +33,7 @@ func main() {
 	username := scanner.Text()
 
 	fmt.Print("Welcome to Wordle! Guess the 5-letter word.")
-	secret := getword(validWords)
+	secret := getword(validWords, index)
 	attempt := 6
 	didWin := false
 	alphabet := make(map[rune]bool)

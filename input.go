@@ -3,21 +3,23 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"math/rand"
 	"os"
-	"time"
 )
 
-func getword(validWords []string) string {
+func getword(validWords []string, index int) string {
 
 	if len(validWords) == 0 {
 		fmt.Println("No words found in file.")
 		return ""
 	}
 
-	rand.Seed(time.Now().UnixNano())
+	if index < 0 || index >= len(validWords) {
+		fmt.Printf("Invalid word number.")
+		os.Exit(1)
+	}
 
-	index := rand.Intn(len(validWords))
+	//rand.Seed(time.Now().UnixNano())
+	//index := rand.Intn(len(validWords)) <-- there was a secret word randomizer here it's gone now
 
 	return validWords[index]
 }
