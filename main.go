@@ -44,7 +44,7 @@ func main() {
 		if action == secret {
 			didWin = true
 			fmt.Print("Congratulations! You've guessed the word correctly.\n")
-			attemptsUsed := 6 - attempt
+			attemptsUsed := 6 - attempt + 1
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return
 		}
@@ -55,7 +55,7 @@ func main() {
 		attempt--
 
 		if attempt == 0 {
-			fmt.Printf("Game over. the correct word was: %s", secret)
+			fmt.Printf("Game over. the correct word was: %s\n", secret)
 			attemptsUsed := 6
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return
