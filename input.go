@@ -35,7 +35,7 @@ func getword(validWords []string, index int, scanner *bufio.Scanner) string {
 func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 	isLowercase := true
 	for {
-		fmt.Print("Enter your guess: ")
+		fmt.Print("Enter your guess:\n")
 		if !scanner.Scan() {
 			os.Exit(0)
 		}
