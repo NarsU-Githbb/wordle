@@ -55,7 +55,7 @@ func main() {
 		attempt--
 
 		if attempt == 0 {
-			fmt.Println("Game over! the correct word was:", secret)
+			fmt.Printf("Game over. the correct word was: %s\n", secret)
 			attemptsUsed := 6
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return
@@ -65,7 +65,7 @@ func main() {
 }
 
 func saveGameResult(scanner *bufio.Scanner, username string, secret string, attemptsUsed int, didWin bool) error {
-	fmt.Print("Do you want to see your stats? (yes/no):  ")
+	fmt.Print("Do you want to see your stats? (yes/no): ")
 	if !scanner.Scan() {
 		return nil
 	}
