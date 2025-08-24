@@ -15,13 +15,13 @@ func main() {
 
 	if len(os.Args) < 2 {
 		fmt.Println("Please provide a number as command line argument")
-		os.Exit(1)
+		os.Exit(0)
 	}
 
 	index, err := strconv.Atoi(os.Args[1])
 	if err != nil {
 		fmt.Println("Invalid command-line argument. Please launch with a valid number.")
-		os.Exit(1)
+		os.Exit(0)
 	}
 
 	var validWords []string = ValidWords
