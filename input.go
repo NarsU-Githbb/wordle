@@ -36,7 +36,6 @@ func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 	isLowercase := true
 	for {
 		fmt.Print("Enter your guess: ")
-		fmt.Print("\n")
 		if !scanner.Scan() {
 			os.Exit(0)
 		}
@@ -51,13 +50,13 @@ func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 			if value < 'a' || value > 'z' {
 				isLowercase = false
 				break
-
-			}
-			if !isLowercase {
-				fmt.Println(" Your guess must only contain lowercase letters.")
-				continue
 			}
 		}
+		if !isLowercase {
+			fmt.Println(" Your guess must only contain lowercase letters.")
+			continue
+		}
+
 		for _, word := range validWords {
 			if userInput == word {
 				return userInput
