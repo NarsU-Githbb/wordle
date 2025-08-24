@@ -11,6 +11,7 @@ import (
 )
 
 func main() {
+	scanner := bufio.NewScanner(os.Stdin)
 
 	if len(os.Args) < 2 {
 		fmt.Println("Please provide a number as command line argument")
@@ -25,7 +26,6 @@ func main() {
 
 	var validWords []string = ValidWords
 	fmt.Print("Enter your username: ")
-	scanner := bufio.NewScanner(os.Stdin)
 	secret := getword(validWords, index, scanner)
 	if !scanner.Scan() {
 
@@ -42,7 +42,7 @@ func main() {
 		feedback, remaining := guessValidation(action, secret, alphabet)
 		fmt.Println("Feedback:", feedback)
 		fmt.Println("Remaining letters:", remaining)
-		fmt.Println("Attempts remaining:", attempt-1)
+		fmt.Println("Attempts remaining: ", attempt-1)
 		attempt--
 
 		if action == secret {
