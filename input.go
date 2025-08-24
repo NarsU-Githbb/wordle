@@ -18,7 +18,7 @@ func getword(validWords []string, index int, scanner *bufio.Scanner) string {
 	}
 
 	if index < 0 || index >= len(validWords) {
-		fmt.Printf("Invalid word number.")
+		fmt.Printf("Invalid word number.  ")
 		fmt.Print("Press Enter to exit...")
 		if !scanner.Scan() {
 			os.Exit(0)
@@ -53,7 +53,7 @@ func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 			}
 		}
 		if !isLowercase {
-			fmt.Println(" Your guess must only contain lowercase letters.")
+			fmt.Println("Your guess must only contain lowercase letters.")
 			continue
 		}
 

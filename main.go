@@ -67,7 +67,7 @@ func main() {
 }
 
 func saveGameResult(scanner *bufio.Scanner, username string, secret string, attemptsUsed int, didWin bool) error {
-	fmt.Print("Do you want to see your stats? (yes/no)")
+	fmt.Print("Do you want to see your stats? (yes/no)  ")
 	if !scanner.Scan() {
 		return nil
 	}
@@ -111,11 +111,11 @@ func printStats(username string, scanner *bufio.Scanner) error {
 		return err
 	}
 	defer file.Close()
+
 	reader := csv.NewReader(file)
 	var gamesPlayed int
 	var winCount int
 	var totalAttempts int
-	var rows []string
 
 	for {
 		record, err := reader.Read()
@@ -139,7 +139,6 @@ func printStats(username string, scanner *bufio.Scanner) error {
 				winCount++
 			}
 
-			rows = append(rows, fmt.Sprintf("   %d     |  %s\n", attemptsUsed, result))
 		}
 	}
 	if gamesPlayed == 0 {
@@ -147,19 +146,13 @@ func printStats(username string, scanner *bufio.Scanner) error {
 		return nil
 	}
 
-	fmt.Printf("\nStats for '%s':\n", username)
-	fmt.Println("Attempts | Result")
-	for _, row := range rows {
-		fmt.Println(row)
-	}
-
 	averageAttempts := float64(totalAttempts) / float64(gamesPlayed)
 
-	fmt.Println("\nSummary:")
+	fmt.Printf("\nStats for '%s':\n", username)
 	fmt.Printf("Games played: %d\n", gamesPlayed)
 	fmt.Printf("Games won: %d\n", winCount)
 	fmt.Printf("Average attempts per game: %.2f\n", averageAttempts)
-	fmt.Print("Press Enter to exit...")
+	fmt.Print("Press Enter to exit...  ")
 	if !scanner.Scan() {
 		os.Exit(0)
 	}

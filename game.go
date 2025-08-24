@@ -61,7 +61,6 @@ func guessValidation(action string, secret string, alphabet map[rune]bool) (stri
 		lettersLeft += strings.ToUpper(string(r)) + " "
 
 	}
-	lettersLeft = strings.TrimSpace(lettersLeft)
 
 	return strings.Join(feedback, ""), lettersLeft
 }
