@@ -6,10 +6,14 @@ import (
 	"os"
 )
 
-func getword(validWords []string, index int) string {
+func getword(validWords []string, index int, scanner *bufio.Scanner) string {
 
 	if len(validWords) == 0 {
 		fmt.Println("No words found in file.")
+		fmt.Print("Press Enter to exit...")
+		if !scanner.Scan() {
+			os.Exit(0)
+		}
 		return ""
 	}
 
@@ -39,7 +43,7 @@ func inputCheck(validWords []string, scanner *bufio.Scanner) string {
 		}
 
 		for _, value := range userInput {
-			if value < 'a' && value > 'z' {
+			if value < 'a' || value > 'z' {
 				fmt.Println("Your guess must only contain lowercase letters.")
 				continue
 			}

@@ -40,7 +40,7 @@ Feedback:
 - `e` = 🟨  
 - `a` = 🟩 (correct position)  
 - `c` = 🟨  
-- `h` = ⬜
+- `h` = ⬜ (not in the word, will be deleted from remaining letters)
 
 ### 🅰️ Remaining Letters
 
@@ -48,9 +48,9 @@ With each round, the game shows you which **letters are still unused**, helping 
 
 Example:  
 
-Remaining letters: b c d f g i j k l m n o p q s t u v w x y z
+Remaining letters: a b c d e f g i j k l m n o p q r s t u v w x y z
 
-Used letters will be hidden as you go.
+Used incorrect letters will be hidden as you go.
 
 ### 🔁 Attempts Left
 

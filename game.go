@@ -18,6 +18,7 @@ func guessValidation(action string, secret string, alphabet map[rune]bool) (stri
 
 	feedback := make([]string, len(try))
 	used := make([]bool, len(solution))
+	grayLetters := make(map[rune]bool)
 
 	for _, r := range try {
 		alphabet[r] = true
@@ -46,16 +47,18 @@ func guessValidation(action string, secret string, alphabet map[rune]bool) (stri
 		}
 		if !found {
 			feedback[i] = gray + strings.ToUpper(string(try[i])) + ColorReset
+			grayLetters[try[i]] = true
 		}
 
 	}
 
 	lettersLeft := ""
 	for r := 'a'; r <= 'z'; r++ {
-		if !alphabet[r] {
-			lettersLeft += strings.ToUpper(string(r)) + " "
-
+		if grayLetters[r] {
+			continue
 		}
+
+		lettersLeft += strings.ToUpper(string(r)) + " "
 
 	}
 	lettersLeft = strings.TrimSpace(lettersLeft)

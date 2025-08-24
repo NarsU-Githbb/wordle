@@ -13,7 +13,7 @@ import (
 func main() {
 
 	if len(os.Args) < 2 {
-		fmt.Println("Please provide a number as command line argument.")
+		fmt.Println("Please provide a number as command line argument")
 		os.Exit(1)
 	}
 
@@ -26,14 +26,14 @@ func main() {
 	var validWords []string = ValidWords
 	fmt.Print("Enter your username: ")
 	scanner := bufio.NewScanner(os.Stdin)
+	secret := getword(validWords, index, scanner)
 	if !scanner.Scan() {
 
 		return
 	}
 	username := scanner.Text()
 
-	fmt.Print("Welcome to Wordle! Guess the 5-letter word.")
-	secret := getword(validWords, index)
+	fmt.Print("Welcome to Wordle! Guess the 5-letter word.\n")
 	attempt := 6
 	didWin := false
 	alphabet := make(map[rune]bool)
@@ -68,7 +68,6 @@ func main() {
 
 func saveGameResult(scanner *bufio.Scanner, username string, secret string, attemptsUsed int, didWin bool) error {
 	fmt.Print("Do you want to see your stats? (yes/no)")
-	scanner.Scan()
 	if !scanner.Scan() {
 		return nil
 	}
@@ -84,7 +83,7 @@ func saveGameResult(scanner *bufio.Scanner, username string, secret string, atte
 		if err != nil {
 			return err
 		}
-		err = printStats(username)
+		err = printStats(username, scanner)
 		if err != nil {
 			fmt.Println("Error printing stats:", err)
 		}
@@ -106,7 +105,7 @@ func storeStats(username string, secret string, attemptsUsed int, result string)
 	return writer.Write(record)
 }
 
-func printStats(username string) error {
+func printStats(username string, scanner *bufio.Scanner) error {
 	file, err := os.Open("stats.csv")
 	if err != nil {
 		return err
@@ -160,6 +159,10 @@ func printStats(username string) error {
 	fmt.Printf("Games played: %d\n", gamesPlayed)
 	fmt.Printf("Games won: %d\n", winCount)
 	fmt.Printf("Average attempts per game: %.2f\n", averageAttempts)
+	fmt.Print("Press Enter to exit...")
+	if !scanner.Scan() {
+		os.Exit(0)
+	}
 
 	return nil
 }
