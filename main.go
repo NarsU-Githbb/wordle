@@ -55,7 +55,7 @@ func main() {
 		attempt--
 
 		if attempt == 0 {
-			fmt.Printf("Game over. the correct word was: %s\n", secret)
+			fmt.Printf("Game over. The correct word was: %s\n", secret)
 			attemptsUsed := 6
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return
