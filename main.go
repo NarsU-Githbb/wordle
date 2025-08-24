@@ -40,24 +40,22 @@ func main() {
 	for {
 		action := inputCheck(validWords, scanner)
 		feedback, remaining := guessValidation(action, secret, alphabet)
-		fmt.Println("Feedback:", feedback)
-		fmt.Println("Remaining letters:", remaining)
-		fmt.Println("Attempts remaining: ", attempt-1)
-		attempt--
 
 		if action == secret {
 			didWin = true
-			fmt.Println("Feedback:", feedback)
-			fmt.Println("Congratulations! You've guessed the word correctly!")
+			fmt.Print("Congratulations! You've guessed the word correctly.")
 			attemptsUsed := 6 - attempt
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return
 		}
 
+		fmt.Println("Feedback:", feedback)
+		fmt.Println("Remaining letters:", remaining)
+		fmt.Println("Attempts remaining: ", attempt-1)
+		attempt--
+
 		if attempt == 0 {
-			fmt.Println("Feedback:", feedback)
-			fmt.Println("No more attempts left. You lost!")
-			fmt.Println("Secret word was:", secret)
+			fmt.Println("Game over! the correct word was:", secret)
 			attemptsUsed := 6
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return
@@ -67,7 +65,7 @@ func main() {
 }
 
 func saveGameResult(scanner *bufio.Scanner, username string, secret string, attemptsUsed int, didWin bool) error {
-	fmt.Print("Do you want to see your stats? (yes/no)  ")
+	fmt.Print("Do you want to see your stats? (yes/no):  ")
 	if !scanner.Scan() {
 		return nil
 	}
@@ -148,7 +146,7 @@ func printStats(username string, scanner *bufio.Scanner) error {
 
 	averageAttempts := float64(totalAttempts) / float64(gamesPlayed)
 
-	fmt.Printf("\nStats for '%s':\n", username)
+	fmt.Printf("\nStats for %s :\n", username)
 	fmt.Printf("Games played: %d\n", gamesPlayed)
 	fmt.Printf("Games won: %d\n", winCount)
 	fmt.Printf("Average attempts per game: %.2f\n", averageAttempts)

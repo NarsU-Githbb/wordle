@@ -19,7 +19,7 @@ func getword(validWords []string, index int, scanner *bufio.Scanner) string {
 
 	if index < 0 || index >= len(validWords) {
 		fmt.Printf("Invalid word number.  ")
-		fmt.Print("Press Enter to exit...")
+		fmt.Print("Press Enter to exit...  ")
 		if !scanner.Scan() {
 			os.Exit(0)
 		}
