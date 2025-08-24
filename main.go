@@ -43,7 +43,7 @@ func main() {
 
 		if action == secret {
 			didWin = true
-			fmt.Print("Congratulations! You've guessed the word correctly.")
+			fmt.Print("Congratulations! You've guessed the word correctly.\n")
 			attemptsUsed := 6 - attempt
 			saveGameResult(scanner, username, secret, attemptsUsed, didWin)
 			return
@@ -146,11 +146,11 @@ func printStats(username string, scanner *bufio.Scanner) error {
 
 	averageAttempts := float64(totalAttempts) / float64(gamesPlayed)
 
-	fmt.Printf("\nStats for %s :\n", username)
+	fmt.Printf("\nStats for %s:\n", username)
 	fmt.Printf("Games played: %d\n", gamesPlayed)
 	fmt.Printf("Games won: %d\n", winCount)
 	fmt.Printf("Average attempts per game: %.2f\n", averageAttempts)
-	fmt.Print("Press Enter to exit...  ")
+	fmt.Print("Press Enter to exit...\n")
 	if !scanner.Scan() {
 		os.Exit(0)
 	}
