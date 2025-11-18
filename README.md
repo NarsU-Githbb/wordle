@@ -4,8 +4,8 @@ Wordle game that you can play in your terminal.
 
 How does it work:
 
-1. Clone the depository writing "git clone https://gitea.kood.tech/anssipeltoniemi/koodWordle.git" into your terminal.
-2. Go to the depository directory called koodWordle & write "go run . [word corresponding number between 0-14854]" to play.
+1. Clone the depository 
+2. Go to the depository directory called wordle & write "go run . [word corresponding number between 0-14854]" to play.
 3. Give your username & press enter (this username will track your stats over multiple sessions).
 4. Write 5-letter word & press enter (make sure your word is in lowercase & doesn't have numbers, symbols or any spaces).
 5. The game will give feedback & then you may guess again until your guess is correct or not (you have 6 attempts to try & guess the correct word).
